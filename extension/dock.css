@@ -1,0 +1,56 @@
+/* Slack Web's client and wrapper can be 100vw, not 100% of body.
+   Reserve the rail once; never move Slack's own nodes or modify its account/workspace switcher. */
+@media screen and (min-width:1180px) {
+  html:has(> #sidechat-local-slack-dock:not([hidden]):is([data-mode="wide"],[data-mode="mini"])) {
+    & > body {
+      box-sizing:border-box !important;
+      margin-left:var(--sidechat-rail,274px) !important;
+      width:calc(100% - var(--sidechat-rail,274px)) !important;
+      max-width:calc(100% - var(--sidechat-rail,274px)) !important;
+    }
+    & :is(.p-client,.p-ia4_client,.p-client_workspace_wrapper) {
+      max-width:calc(100vw - var(--sidechat-rail,274px)) !important;
+    }
+    & .p-ia4_client--workspace-switcher-rail-visible .p-client_workspace_wrapper {
+      max-width:calc(100vw - var(--sidechat-rail,274px) - 60px) !important;
+    }
+    & .p-ia4_client--workspace-switcher-rail-visible.p-ia4_client--narrow .p-client_workspace_wrapper {
+      max-width:calc(100vw - var(--sidechat-rail,274px) - 48px) !important;
+    }
+    & .p-client_workspace_wrapper[data-sidechat-home-collapsed] {
+      grid-template-columns:0px minmax(0,1fr) !important;
+    }
+    & .p-client_workspace_wrapper[data-sidechat-home-collapsed] > .p-tab_rail {
+      width:0 !important; min-width:0 !important; max-width:0 !important;
+      overflow:hidden !important; content-visibility:hidden !important;
+      visibility:hidden !important; pointer-events:none !important;
+    }
+    & [data-sidechat-native-nav="grid"] {
+      visibility:hidden !important;
+      pointer-events:none !important;
+      clip-path:inset(50%) !important;
+    }
+    & [data-sidechat-native-nav="flex"] { display:none !important; }
+    & [data-sidechat-grid="split"] { grid-template-columns:var(--sidechat-columns) !important; }
+    & [data-sidechat-column="grid"] {
+      grid-column:var(--sidechat-column) !important;
+      min-width:0 !important; max-width:none !important;
+      width:auto !important; justify-self:stretch !important;
+    }
+    & [data-sidechat-column="flex"] {
+      order:var(--sidechat-order) !important;
+      flex:var(--sidechat-share) 1 0px !important;
+      min-width:0 !important; max-width:none !important;
+      width:auto !important;
+    }
+  }
+}
+@media print { #sidechat-local-slack-dock { display:none !important; } }
+
+@media screen and (min-width:1180px) {
+  [data-sidechat-preview-space] { box-sizing:border-box !important; }
+  [data-sidechat-preview-space="left"] { padding-left:var(--sidechat-preview-space) !important; }
+  [data-sidechat-preview-space="right"] { padding-right:var(--sidechat-preview-space) !important; }
+  [data-sidechat-preview-space="top"] { padding-top:var(--sidechat-preview-space) !important; }
+  [data-sidechat-preview-space="bottom"] { padding-bottom:var(--sidechat-preview-space) !important; }
+}

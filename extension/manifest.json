@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "CodeDock for Slack",
+  "version": "4.0.0",
+  "description": "Slack Web のサイドチャット。スレッドとメニューの配置、配色、依頼の希望を端末内だけで管理。",
+  "permissions": ["storage"],
+  "action": { "default_title": "サイドチャットを表示／非表示" },
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["https://app.slack.com/client/*"],
+    "js": ["model.js", "theme.js", "preview.js", "layout.js", "appearance-theme.js", "appearance.js", "sidebar.js", "composer-theme.js", "composer.js"],
+    "css": ["dock.css"],
+    "run_at": "document_idle",
+    "all_frames": false,
+    "world": "ISOLATED"
+  }]
+}
